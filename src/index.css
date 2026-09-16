@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+}
+
+/* Styling for docx-preview elements */
+.docx-wrapper {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.docx-wrapper > section.docx {
+  background: white !important;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05) !important;
+  margin-bottom: 24px !important;
+  border-radius: 4px;
+}
+
+/* Print/conversion offscreen container */
+#docx-render-sandbox {
+  position: absolute;
+  left: -99999px;
+  top: 0;
+  width: auto;
+  opacity: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+#docx-render-sandbox .docx-wrapper {
+  background: white !important;
+  padding: 0 !important;
+}
+
+#docx-render-sandbox section.docx {
+  margin: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* Custom scrollbars for preview */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
